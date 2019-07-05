@@ -44,3 +44,9 @@ You can use RGB colors regardless the ColorMode of your application... but this 
 
 If you are in Direct mode you can ALSO use palettized colors. This can sound strange, as in Direct mode there is no real palette. But Tvision2 creates a palette for you, that translates every palettized color to their RGB values. Of course, you must initialize this palette with the values you want.
 
+## Where are the "color pairs"?
+
+If you are asking this is because you have a Linux background. In ncurses (the de-facto standard for programming the terminal in Linux) you never set the foreground or background color of every character separately: ncurses works in color pairs, which are indexed entries of (foreground, background) pairs. This model is a reminiscence of the ancient times when some terminals were "HP-like" and worked that way. Current terminals do not use this concept, but ncurses API is built around it.
+In Tvision2 you set individually the foreground and background color of every character. When under Linux, if using ncurses (which, by the way, is the default Tvision2 uses in Linux), Tvision2 translates every pair (foreground, background) to their equivalent color pair in ncurses.
+
+The reason for not using the "color pair" model was the direct color support. The "color pair" model works well in palettized modes (when you know you have a maximum of N*N color pairs (being N the maximum colors of the palette)) but do not scale for direct RGB color mode. 
