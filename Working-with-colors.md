@@ -44,5 +44,3 @@ You can use RGB colors regardless the ColorMode of your application... but this 
 
 If you are in Direct mode you can ALSO use palettized colors. This can sound strange, as in Direct mode there is no real palette. But Tvision2 creates a palette for you, that translates every palettized color to their RGB values. Of course, you must initialize this palette with the values you want.
 
-
-
